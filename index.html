@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost of Living Survey | University Students</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6fa;
+    color: #202b40;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 760px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.06);
+}
+
+.tag {
+    color: #3478d4;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #697589;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 24px;
+    border-radius: 9px;
+    background: #2459a6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #17447f;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #aab5c5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #758196;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    background: #e8edf5;
+    height: 8px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.progress {
+    background: #3478d4;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.option {
+    display: block;
+    padding: 16px;
+    border: 1px solid #dce2eb;
+    border-radius: 10px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    border-color: #3478d4;
+    background: #f4f8ff;
+}
+
+.option:has(input:checked) {
+    border-color: #3478d4;
+    background: #edf4ff;
+}
+
+.option input {
+    margin-right: 12px;
+    accent-color: #2459a6;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.back {
+    background: #e9edf3;
+    color: #34425a;
+}
+
+.back:hover {
+    background: #dce3ed;
+}
+
+.stat {
+    background: #f0f5fc;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.stat h3 {
+    color: #2459a6;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.small {
+    font-size: 12px;
+    color: #8490a3;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px auto;
+    }
+    .card {
+        padding: 25px 20px;
+    }
+    h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- WELCOME PAGE -->
+<div class="card" id="welcome">
+
+    <div class="tag">UNIVERSITY RESEARCH SURVEY</div>
+
+    <h1>The Impact of Rising Cost of Living on University Students</h1>
+
+    <p>
+        Welcome to our research survey!
+
+        This study aims to understand how the increasing
+        cost of living affects university students,
+        particularly in terms of daily expenses,
+        financial challenges and spending behaviour.
+    </p>
+
+    <p>
+        Your participation is voluntary. All responses
+        will be kept confidential and used for academic
+        purposes only.
+    </p>
+
+    <div class="stat">
+        <strong>Survey Information</strong>
+        <p style="margin:8px 0 0">
+            Estimated time: 3–5 minutes<br>
+            Number of questions: 10<br>
+            Target respondents: University students
+        </p>
+    </div>
+
+    <button class="primary" onclick="startSurvey()">
+        Start Survey →
+    </button>
+
+    <div class="small">
+        Academic Research Project
+    </div>
+</div>
+
+
+<!-- QUESTION PAGE -->
+<div class="card hidden" id="survey">
+
+    <div class="progress-info">
+        <span id="questionNumber">Question 1 of 10</span>
+        <span id="percentage">10% completed</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="tag" id="category">SECTION 01</div>
+
+    <h2 id="question"></h2>
+
+    <p id="description"></p>
+
+    <div id="options"></div>
+
+    <div class="navigation">
+        <button class="back" onclick="previousQuestion()">
+            ← Back
+        </button>
+
+        <button id="nextButton" onclick="nextQuestion()">
+            Next →
+        </button>
+    </div>
+
+    <div class="small">
+        Your answers can be changed before submission.
+    </div>
+</div>
+
+
+<!-- RESULT PAGE -->
+<div class="card hidden" id="result">
+
+    <div class="tag">SURVEY COMPLETED</div>
+
+    <h1>Thank You!</h1>
+
+    <p>
+        Thank you for participating in our research.
+        Your responses have been recorded in this session.
+    </p>
+
+    <h2>Your Response Summary</h2>
+
+    <div id="summary"></div>
+
+    <button class="primary" onclick="restartSurvey()">
+        Start Again ↻
+    </button>
+
+    <button class="primary" onclick="downloadCSV()"
+    style="background:#19845c">
+        Download My Responses ↓
+    </button>
+
+    <div class="small">
+        Thank you for supporting our academic research!
+    </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+// SURVEY QUESTIONS
+
+const questions = [
+
+{
+category: "SECTION 01 · BACKGROUND",
+question: "1. What is your current level of study?",
+description: "Please select your current academic level.",
+options: ["Diploma", "Bachelor's Degree", "Master's Degree", "PhD / Doctorate", "Others"]
+},
+
+{
+category: "SECTION 01 · BACKGROUND",
+question: "2. What is your current year of study?",
+description: "Select your current year.",
+options: ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5 or above"]
+},
+
+{
+category: "SECTION 02 · FINANCIAL SITUATION",
+question: "3. What is your main source of financial support?",
+description: "Choose the source that contributes the most.",
+options: ["Parents / Family", "Scholarship / Student Loan", "Part-time Job", "Personal Savings", "Combination of sources"]
+},
+
+{
+category: "SECTION 02 · FINANCIAL SITUATION",
+question: "4. Approximately how much is your monthly allowance or income?",
+description: "Include your allowance, financial aid or earnings.",
+options: [
+"Below RM500",
+"RM500 – RM999",
+"RM1,000 – RM1,499",
+"RM1,500 – RM1,999",
+"RM2,000 and above"
+]
+},
+
+{
+category: "SECTION 03 · COST OF LIVING",
+question: "5. Which expense takes up the largest portion of your monthly budget?",
+description: "Select your biggest monthly expense.",
+options: [
+"Food and Beverages",
+"Accommodation / Rental",
+"Transportation",
+"Education / Study Materials",
+"Personal Needs",
+"Others"
+]
+},
+
+{
+category: "SECTION 03 · COST OF LIVING",
+question: "6. Have you noticed an increase in your daily living expenses?",
+description: "Think about your expenses compared to previous years.",
+options: [
+"Strongly Increased",
+"Moderately Increased",
+"Slightly Increased",
+"No Significant Change",
+"Decreased"
+]
+},
+
+{
+category: "SECTION 04 · FINANCIAL IMPACT",
+question: "7. How much has the rising cost of living affected your financial situation?",
+description: "Rate the overall impact on your student life.",
+options: [
+"1 - No Impact",
+"2 - Low Impact",
+"3 - Moderate Impact",
+"4 - High Impact",
+"5 - Very High Impact"
+]
+},
+
+{
+category: "SECTION 04 · FINANCIAL IMPACT",
+question: "8. Have you changed your spending habits due to rising living costs?",
+description: "Select the option that best describes your situation.",
+options: [
+"Yes, significantly",
+"Yes, slightly",
+"No changes",
+"Not sure"
+]
+},
+
+{
+category: "SECTION 05 · COPING STRATEGIES",
+question: "9. What strategies do you use to cope with increasing living costs?",
+description: "Select the strategy you use most frequently.",
+options: [
+"Reduce food and entertainment spending",
+"Use public transportation",
+"Find part-time employment",
+"Prepare meals instead of eating out",
+"Look for discounts and promotions",
+"Borrow money / Seek financial assistance",
+"Other"
+]
+},
+
+{
+category: "SECTION 05 · COPING STRATEGIES",
+question: "10. Do you think financial assistance from the university should be increased?",
+description: "Give your opinion on university financial support.",
+options: [
+"Strongly Agree",
+"Agree",
+"Neutral",
+"Disagree",
+"Strongly Disagree"
+]
+}
+
+];
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill("");
+
+
+// START SURVEY
+
+function startSurvey() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("survey").classList.remove("hidden");
+    renderQuestion();
+}
+
+
+// DISPLAY QUESTION
+
+function renderQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("category").textContent = q.category;
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("description").textContent = q.description;
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    let percent = Math.round(
+        ((currentQuestion + 1) / questions.length) * 100
+    );
+
+    document.getElementById("percentage").textContent =
+        percent + "% completed";
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    let html = "";
+
+    q.options.forEach(option => {
+
+        let checked = answers[currentQuestion] === option
+            ? "checked"
+            : "";
+
+        html += `
+            <label class="option">
+                <input type="radio"
+                name="answer"
+                value="${option}"
+                ${checked}>
+                ${option}
+            </label>
+        `;
+    });
+
+    document.getElementById("options").innerHTML = html;
+
+    document.getElementById("nextButton").textContent =
+        currentQuestion === questions.length - 1
+        ? "Submit Survey ✓"
+        : "Next →";
+}
+
+
+// SAVE CURRENT ANSWER
+
+function saveAnswer() {
+
+    const selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    if (!selected) {
+        alert("Please select an answer before continuing.");
+        return false;
+    }
+
+    answers[currentQuestion] = selected.value;
+    return true;
+}
+
+
+// NEXT QUESTION
+
+
+async function nextQuestion() {
+
+    if (!saveAnswer()) return;
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+    } else {
+        await submitResponses();
+    }
+}
+
+
+
+// PREVIOUS QUESTION
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+    } else {
+        document.getElementById("survey").classList.add("hidden");
+        document.getElementById("welcome").classList.remove("hidden");
+    }
+}
+
+
+async function submitResponses() {
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwTeqkh_aSS2Hw4xddM_byTTvck7RHnIwn2b0u3YKH6Gc9TLSa6KNUqO1r7KPG2jAHo/exec";
+
+    const button = document.getElementById("nextButton");
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    const payload = new URLSearchParams();
+
+    payload.append("payload", JSON.stringify({
+        answers: answers
+    }));
+
+    try {
+
+        await fetch(scriptURL, {
+            method: "POST",
+            mode: "no-cors",
+            body: payload
+        });
+
+        showResults();
+
+    } catch (error) {
+
+        alert("Submission failed. Please try again.");
+
+        button.disabled = false;
+        button.textContent = "Submit Survey ✓";
+
+    }
+}
+
+// SHOW RESULTS
+
+function showResults() {
+
+    document.getElementById("survey").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    const impact = answers[6];
+
+    let impactMessage = "Not specified";
+
+    if (impact.startsWith("5")) {
+        impactMessage = "Very High Financial Impact";
+    } else if (impact.startsWith("4")) {
+        impactMessage = "High Financial Impact";
+    } else if (impact.startsWith("3")) {
+        impactMessage = "Moderate Financial Impact";
+    } else if (impact.startsWith("2")) {
+        impactMessage = "Low Financial Impact";
+    } else if (impact.startsWith("1")) {
+        impactMessage = "No Financial Impact";
+    }
+
+    let summaryHTML = `
+        <div class="stat">
+            <h3>${impactMessage}</h3>
+            <p>Your reported financial impact.</p>
+        </div>
+    `;
+
+    questions.forEach((q, index) => {
+
+        summaryHTML += `
+            <div class="stat">
+                <strong>${q.question}</strong>
+                <p style="margin:8px 0 0">
+                    ${answers[index]}
+                </p>
+            </div>
+        `;
+    });
+
+    document.getElementById("summary").innerHTML =
+        summaryHTML;
+}
+
+
+// DOWNLOAD RESPONSES AS CSV
+
+function downloadCSV() {
+
+    let csv = "Question,Answer\n";
+
+    questions.forEach((q, index) => {
+
+        let question = q.question.replace(/"/g, '""');
+        let answer = answers[index].replace(/"/g, '""');
+
+        csv += `"${question}","${answer}"\n`;
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "survey-responses.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+
+// RESTART
+
+function restartSurvey() {
+
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill("");
+
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("welcome").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
