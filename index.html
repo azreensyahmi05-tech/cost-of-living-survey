@@ -292,6 +292,8 @@ input[type="number"] {
 
     <div id="summary"></div>
 
+    <div id="economicNotes"></div>
+
     <button class="primary" onclick="restartSurvey()">
         Start Again ↻
     </button>
@@ -624,6 +626,75 @@ function showResults() {
 
     document.getElementById("summary").innerHTML =
         summaryHTML;
+
+    document.getElementById("economicNotes").innerHTML =
+    generateEconomicNotes();
+}
+
+function generateEconomicNotes() {
+
+     alert("Economic Notes function is running!");
+    let coping = answers[8];
+    console.log("Question 9 answer:", answers[8]);
+    let concept = "";
+    let explanation = "";
+
+    if (coping.includes("Reduce food")) {
+
+        concept = "Mental Accounting";
+
+        explanation =
+        "You may be separating your spending into different categories, prioritising essential needs while reducing non-essential expenses.";
+
+    } else if (coping.includes("public transportation")) {
+
+        concept = "Substitution Effect";
+
+        explanation =
+        "You are switching to a potentially cheaper alternative to reduce transportation expenses.";
+
+    } else if (coping.includes("part-time")) {
+
+        concept = "Income Adjustment Behaviour";
+
+        explanation =
+        "You are responding to rising living costs by seeking additional income to support your consumption needs.";
+
+    } else if (coping.includes("meals")) {
+
+        concept = "Consumer Adaptation";
+
+        explanation =
+        "You are adjusting your consumption habits by preparing meals at home instead of purchasing food outside.";
+
+    } else if (coping.includes("discounts")) {
+
+        concept = "Price Sensitivity";
+
+        explanation =
+        "You are actively responding to price differences and searching for better value before making purchasing decisions.";
+
+    } else {
+
+        concept = "Economic Decision-Making";
+
+        explanation =
+        "Your response reflects how individuals adapt their decisions when facing limited financial resources.";
+    }
+
+    return `
+        <div class="stat">
+            <div class="tag">BEHAVIOURAL ECONOMICS INSIGHT</div>
+
+            <h3>The Behavioural Economics Behind Your Answer Is...</h3>
+
+            <h2 style="color:#2459a6">
+                ${concept}
+            </h2>
+
+            <p>${explanation}</p>
+        </div>
+    `;
 }
 
 
